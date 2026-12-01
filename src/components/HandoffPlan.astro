@@ -1,0 +1,77 @@
+<section class="planner" id="starter-plan" aria-labelledby="plan-title">
+  <div class="inside">
+    <div><h2 id="plan-title">Build your handoff plan</h2>
+    <p>What needs to keep working when the business changes hands? Describe the work you do and the tools you rely on.</p>
+    <p class="contact">For a managed inventory and quote, <a href="mailto:origin@graybeam.tech?subject=Managed%20Handoff">contact GrayBeam</a>.</p></div>
+    <div><form id="plan-form">
+      <label for="business-description">What are you handing over?</label>
+      <textarea id="business-description" required minlength="10" maxlength="1500" rows="4" placeholder="We run a repair shop. Customers book appointments, pay deposits and call our office."></textarea>
+      <small>Keep passwords, payment details and customer records out of your description.</small>
+      <button type="submit">Build my plan</button>
+    </form>
+    <div id="plan-result" hidden>
+      <h3 tabindex="-1">Your handoff starter plan</h3><ol id="plan-steps"></ol>
+      <form id="email-form" hidden><label for="plan-email">Email me a copy</label>
+        <input type="email" id="plan-email" required autocomplete="email" maxlength="254" placeholder="you@company.com" />
+        <input name="website" aria-hidden="true" tabindex="-1" class="trap" autocomplete="off" />
+        <button type="submit">Email my plan</button></form>
+      <p id="email-status" role="status" aria-live="polite"></p>
+      <button type="button" class="print">Print or save as PDF</button>
+    </div><noscript>For a managed plan, email origin@graybeam.tech.</noscript></div>
+  </div>
+</section>
+<script>
+import { makePlan } from '../../lib/handoff-plan.mjs';
+const form=document.querySelector<HTMLFormElement>('#plan-form')!;
+const input=document.querySelector<HTMLTextAreaElement>('#business-description')!;
+const result=document.querySelector<HTMLElement>('#plan-result')!;
+const emailForm=document.querySelector<HTMLFormElement>('#email-form')!;
+const status=document.querySelector<HTMLElement>('#email-status')!;
+const list=document.querySelector<HTMLOListElement>('#plan-steps')!;
+const sendButton=emailForm.querySelector('button')!;
+const path='/api/handoff/plan';
+let description='', revision=0;
+input.addEventListener('input',()=>{
+  revision++; result.hidden=true; emailForm.hidden=true; status.textContent='';
+  input.setCustomValidity('');
+});
+form.addEventListener('submit', async event=>{
+  event.preventDefault();
+  input.value=input.value.trim();
+  input.setCustomValidity(input.value.length<10?'Describe the business in at least 10 characters.':'');
+  if(!input.reportValidity()) return;
+  const version=++revision;
+  description=input.value;
+  list.replaceChildren(...makePlan(description).map((step:{title:string,task:string})=>{
+    const li=document.createElement('li'), title=document.createElement('strong');
+    title.textContent=step.title; li.append(title,document.createElement('br'),step.task); return li;
+  }));
+  result.hidden=false; emailForm.hidden=true; status.textContent='';
+  result.querySelector('h3')!.focus();
+  try {
+    const r=await fetch(path,{cache:'no-store'}); const ready=r.ok && (await r.json()).emailAvailable;
+    if(version!==revision)return;
+    emailForm.hidden=!ready; sendButton.disabled=false;
+    if(!ready) status.textContent='Email delivery is currently unavailable. You can save your plan below.';
+  } catch {if(version===revision) status.textContent='You can save your plan below.';}
+});
+emailForm.addEventListener('submit',async event=>{
+  event.preventDefault(); if(sendButton.disabled)return;
+  const version=revision;
+  sendButton.disabled=true; status.textContent='Sending your plan…';
+  try {
+    const email=emailForm.querySelector<HTMLInputElement>('input[type=email]')!.value;
+    const website=emailForm.querySelector<HTMLInputElement>('input[name=website]')!.value;
+    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,description,website})});
+    if(version!==revision)return;
+    if(r.status===202){emailForm.hidden=true;status.textContent='Your plan was accepted for delivery. Check your inbox and spam folder.';return;}
+    if(r.status===429){status.textContent='Too many requests. Please try again in two minutes.';return;}
+    throw Error();
+  } catch {if(version===revision)status.textContent='We couldn’t confirm delivery. Try again or save your plan below.';}
+  finally{if(version===revision)sendButton.disabled=false;}
+});
+result.querySelector('.print')!.addEventListener('click',()=>window.print());
+</script>
+<style>
+.planner{background:#faf8fc;scroll-margin-top:6rem;color:#292431}.inside{max-width:72rem;margin:auto;padding:4.5rem clamp(1.25rem,5vw,4.5rem);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,5rem)}h2{font:500 clamp(2rem,3.4vw,3.4rem)/1.07 Georgia,serif;letter-spacing:-.045em}h3{font:500 1.7rem Georgia,serif}p,.contact{margin-top:1rem}.contact a{color:#67388a;text-decoration:underline}label,strong{font-weight:650}label,small{display:block}textarea,input{display:block;margin:.4rem 0;width:100%;padding:.7rem;color:#292431;border:1px solid #85728e;border-radius:.35rem;background:white}small{color:#61566a}button{margin-top:.8rem;background:#693795;color:white;border-radius:.35rem;padding:.65rem 1rem;font-weight:650}button:disabled{opacity:.65}.print{background:white;color:#54316b;border:1px solid #8d769b}.trap{display:none}#plan-result{margin-top:1.6rem}ol{padding-left:1.3rem;list-style:decimal}ol :global(li){margin:.75rem 0}#email-status:empty{display:none}@media(max-width:760px){.inside{grid-template-columns:1fr;padding-block:2.75rem;gap:1.5rem}}@media print{:global(body:has(#plan-result:not([hidden])) > header), :global(body:has(#plan-result:not([hidden])) > footer){display:none}.inside{display:block}.inside>div:first-child,form,button,#email-status{display:none}}
+</style>
