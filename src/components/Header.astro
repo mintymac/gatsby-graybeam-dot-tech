@@ -12,7 +12,7 @@ const navPages = pages
 <header
   class="sticky top-0 z-50 border-b border-[#d0d0d8] dark:border-[#222332] bg-white/80 dark:bg-[#0a0a0c]/80 backdrop-blur-sm"
 >
-  <nav class="max-w-3xl mx-auto px-4 sm:px-6 py-1 sm:py-0 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-3">
+  <nav class="site-container py-1 sm:py-0 sm:min-h-16 flex flex-wrap items-center justify-between gap-x-3">
     <a href="/" class="flex items-center gap-2 group">
       <!-- Compact prism icon -->
       <svg viewBox="0 0 24 22" class="w-5 h-5 flex-shrink-0" aria-label="Gray Beam prism">
@@ -39,13 +39,13 @@ const navPages = pages
       <img
         src="/images/nvidia-inception-member.svg"
         alt="NVIDIA Inception Program member"
-        width="139"
-        height="60"
-        class="block h-auto w-[130px] sm:w-[139px]"
+        width="132"
+        height="54"
+        class="block h-auto w-[120px] sm:w-[132px] [color-scheme:light] dark:[color-scheme:dark]"
       />
     </a>
 
-    <div class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:w-auto sm:gap-4">
+    <div class="flex w-full flex-wrap items-center gap-x-3 gap-y-1 sm:w-auto sm:gap-4 [&>button]:ml-auto sm:[&>button]:ml-0">
       {
         navPages.map((page) => (
           <a

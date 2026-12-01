@@ -12,6 +12,12 @@
   }
 }
 
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+}
+
 /* Pagefind UI overrides */
 :root {
   --pagefind-ui-primary: #7c3cb7;
