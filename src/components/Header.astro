@@ -12,7 +12,7 @@ const navPages = pages
 <header
   class="sticky top-0 z-50 border-b border-[#d0d0d8] dark:border-[#222332] bg-white/80 dark:bg-[#0a0a0c]/80 backdrop-blur-sm"
 >
-  <nav class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <nav class="max-w-3xl mx-auto px-4 sm:px-6 py-2 sm:py-0 sm:h-16 flex flex-col sm:flex-row items-start sm:items-center justify-between">
     <a href="/" class="flex items-center gap-2 group">
       <!-- Compact prism icon -->
       <svg viewBox="0 0 24 22" class="w-5 h-5 flex-shrink-0" aria-label="Gray Beam prism">
@@ -35,7 +35,7 @@ const navPages = pages
       </span>
     </a>
 
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4">
       <a
         href="/thanksgiving/"
         class="text-sm font-semibold text-brand-primary dark:text-brand-primary-light hover:underline transition-colors"

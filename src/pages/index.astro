@@ -32,6 +32,14 @@ const focusAreas = [
 
 const projects = [
   {
+    name: "GrayBeam Handoff",
+    subtitle: "Digital asset inventory and transfer ledger",
+    desc: "Prepare a business sale or board turnover with verified assets, running costs, seller actions and buyer acceptance checks.",
+    image: "/images/hero-prism.png",
+    link: "/handoff/",
+    linkText: "Explore Handoff",
+  },
+  {
     name: "Thanksgiving OR Planner",
     subtitle: "graybeam.tech/thanksgiving",
     desc: "Constraint-solved Thanksgiving dinner scheduler with live oven swimlanes, scalable turkey & recipe sizing, 8/8 invariant verification, and a live Inkling 2 Mini Sous-Chef.",
@@ -153,7 +161,7 @@ const blogImages: Record<string, string> = {
         Products born from research
       </p>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal>
+      <div class="grid sm:grid-cols-2 gap-6" data-reveal>
         {projects.map((project) => (
           <a
             href={project.link}

@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+const contact = "mailto:" + site.author.email + "?subject=GrayBeam%20Handoff%20inquiry";
+---
+<BaseLayout wide title="GrayBeam Handoff" description="Prepare a business or board transition with an evidence-backed digital inventory, a seller checklist and a receipt the buyer can verify." ogImage="/images/hero-prism.png">
+<div class="handoff">
+  <section class="intro">
+    <div class="intro-inner">
+      <div>
+        <h1>GrayBeam Handoff</h1>
+        <p class="headline">Keep the business running when it changes hands.</p>
+        <p class="lede">Know who controls the domain, where customer mail goes, what subscriptions cost and how the next owner can confirm every handover.</p>
+        <div class="actions"><a class="button primary" href={contact}>Ask about a managed handoff</a><a class="button ghost" href="/handoff/example/">Explore the sample report</a></div>
+      </div>
+      <img src="/images/hero-prism.png" alt="" width="420" height="420" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="wrap example">
+    <div class="copy"><p class="overline">Inside a handoff</p><h2>Start with what customers rely on.</h2>
+      <p>For a club, families need to register, pay and reach the office. For a shop, the priorities might be taking orders and processing refunds. GrayBeam maps those activities to the accounts and people that keep them working.</p>
+      <a class="textlink" href="/handoff/example/">Read the fictional club’s working report</a>
+    </div>
+    <div class="sheet">
+      <p class="cap">Example Field Club <span>Fictional case</span></p>
+      <h3>Member registration</h3><p>Families need to book and pay for the season during the change of ownership.</p>
+      <dl><dt>Decision first</dt><dd>Does the club website transfer while the founder keeps the shared email tenant?</dd>
+      <dt>Running cost</dt><dd>USD 49.00 monthly <small>Example membership statement B-02</small></dd>
+      <dt>Next charge</dt><dd>December 12, 2026</dd>
+      <dt>Buyer checks</dt><dd>Open the membership admin account and verify the billing contact.</dd></dl>
+    </div>
+  </section>
+  <section class="process"><div class="wrap">
+    <h2>From discovery to a closing receipt</h2>
+    <div class="steps"><div><h3>Find what the business uses</h3><p>Public DNS, registrar and website records identify infrastructure. Owner-supplied directory, mail-header and billing evidence helps establish account use, costs and renewal dates.</p></div>
+    <div><h3>Agree what changes hands</h3><p>Decide which shared accounts and data stay with the seller. For each agreed asset, name the person responsible, the evidence needed, the deadline and the buyer’s acceptance check.</p></div>
+    <div><h3>Verify the handover</h3><p>The seller records delivery. The buyer confirms control. A dated receipt identifies open exceptions and who owns them. Both parties can verify the ledger offline.</p></div></div>
+    <div class="links"><a class="textlink" href="/handoff/example/receipt.html">View the sample closing receipt</a><a class="textlink" href="/handoff/example/example-closing.zip" download>Download the verification packet</a></div>
+    <details><summary>Verify the sample packet</summary><p>Extract the ZIP and run the following command inside the extracted directory with Python 3.11 or later.</p><code>python3 verify.py . d666c5a202ba254f1fcea73560ab747fd0e973b82d4234b9c6ad143ad65c186f</code></details>
+  </div></section>
+  <section class="wrap get"><div><h2>Preparing a sale or board turnover?</h2><p>Tell GrayBeam what the business does, who is handing it over and your target date. We’ll discuss the scope and quote the managed inventory.</p></div><a class="button primary" href={contact}>Contact GrayBeam</a></section>
+</div>
+</BaseLayout>
+<style>
+.handoff{color:#26212d;background:#faf8fc;font-size:1rem;line-height:1.65}.wrap,.intro-inner{max-width:72rem;margin:auto;padding:4.5rem clamp(1.25rem,5vw,4.5rem)}.intro{color:white;background:#121018}.intro-inner{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:2rem}.intro img{width:100%;max-width:26rem;aspect-ratio:1;object-fit:contain;mix-blend-mode:screen}.intro h1,.overline,.cap{font-weight:700;font-size:1rem}.intro h1{color:#d9c6ec}.headline,h2,h3,p{margin:0}.headline{font:500 clamp(2.7rem,5.2vw,4.9rem)/1.02 Georgia,serif;letter-spacing:-.055em;margin:1rem 0 1.25rem}.lede{color:#e1dbe6;max-width:38rem;font-size:1.15rem}.actions,.links{display:flex;align-items:center;gap:.8rem 1.2rem;flex-wrap:wrap;margin-top:1.6rem}.button{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.12rem;border:1px solid transparent;border-radius:.4rem;font-weight:650;text-decoration:none}.primary{background:#693795;color:white}.primary:hover{background:#8045af}.ghost{color:white;border-color:#756481}.ghost:hover{background:#2e2438}.example{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(2rem,6vw,5.5rem)}.overline{color:#674181}.handoff h2{font:500 clamp(2rem,3.4vw,3.4rem)/1.07 Georgia,serif;letter-spacing:-.045em}.copy h2{margin:.7rem 0 1.2rem}.textlink{color:#653486;text-decoration:underline;text-underline-offset:.23em;font-weight:650}.copy .textlink{display:inline-block;margin-top:1.35rem}.sheet{background:#fff;border:1px solid #dacfdf;border-top:.3rem solid #8560a5;border-radius:.45rem;padding:clamp(1.2rem,3vw,2.2rem);box-shadow:0 .65rem 2rem #503b6410}.cap{display:flex;gap:.5rem;justify-content:space-between;flex-wrap:wrap;color:#594765}.cap span,.sheet small{font-size:.86rem;font-weight:400;color:#655a6c}.sheet h3{font:500 2rem Georgia,serif;margin:1.1rem 0 .4rem}.sheet dl{display:grid;grid-template-columns:7rem 1fr;gap:.8rem 1rem;margin:1rem 0 0;border-top:1px solid #e4dce7;padding-top:1rem}.sheet dt{font-weight:650}.sheet small{display:block}.process{background:#f0ebf3}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.25rem 0}.steps h3{font-size:1.15rem;font-weight:700;margin-bottom:.6rem}.get{display:flex;align-items:center;justify-content:space-between;gap:3rem}.get p{max-width:42rem;margin-top:1rem}.get .button{white-space:nowrap}.process details{margin-top:1.4rem}.process summary{cursor:pointer}.process code{display:block;margin:.6rem 0;overflow-wrap:anywhere}.handoff a:focus-visible,.handoff summary:focus-visible{outline:3px solid #ad78cb;outline-offset:4px}
+@media(max-width:760px){.wrap,.intro-inner{padding-block:2.75rem}.intro-inner{grid-template-columns:1fr;position:relative}.intro img{position:absolute;right:1.3rem;top:1.6rem;width:4rem}.intro h1{padding-right:4.8rem}.example,.steps{grid-template-columns:1fr}.get{display:block}.get .button{margin-top:1.1rem}.sheet dl{grid-template-columns:1fr;gap:.15rem}.sheet dd{margin-bottom:.5rem}.steps{gap:1.4rem}.actions{align-items:stretch}.button{min-height:44px}}
+</style>
