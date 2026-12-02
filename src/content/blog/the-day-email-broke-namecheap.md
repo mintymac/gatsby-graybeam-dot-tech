@@ -3,6 +3,7 @@ title: "The Day Email Broke: Namecheap Went Down and I Built a Way Out"
 category: "Engineering"
 author: McHughson Chambers
 date: 2026-08-13
+cover: "/images/blog-email-switchboard.webp"
 ---
 
 ## TLDR

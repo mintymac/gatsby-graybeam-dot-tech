@@ -3,10 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryBadge from "../components/CategoryBadge.astro";
 import { getCollection } from "astro:content";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
 const focusAreas = [
   {
     title: "Swarm Intelligence",
@@ -91,6 +87,18 @@ const blogImages: Record<string, string> = {
   "ruby-mechanical-sympathy-rails": "/images/blog-ruby-mechanical-sympathy-rails.png",
   "a-fleet-platform-for-coding-agents": "/images/blog-a-fleet-platform-for-coding-agents.jpg",
 };
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
+  .map(post => {
+    const cover = post.data.cover;
+    let thumbnail = blogImages[post.slug];
+    if (cover?.startsWith("/")) thumbnail = cover;
+    else if (cover && !cover.includes("/")) thumbnail = `/images/${cover}`;
+    return { ...post, thumbnail };
+  });
+
 ---
 
 <BaseLayout wide>
@@ -234,14 +242,13 @@ const blogImages: Record<string, string> = {
 
       <div class="grid sm:grid-cols-3 gap-6" data-reveal>
         {posts.map((post) => (
-          <a
-            href={`/${post.slug}/`}
-            class="group block overflow-hidden rounded bg-[#f5f5f7] dark:bg-[#121215] border border-[#d0d0d8] dark:border-[#222332] hover:border-brand-primary dark:hover:border-brand-primary transition-all duration-300 hover:-translate-y-0.5"
+          <article
+            class="relative group block overflow-hidden rounded bg-[#f5f5f7] dark:bg-[#121215] border border-[#d0d0d8] dark:border-[#222332] hover:border-brand-primary dark:hover:border-brand-primary transition-all duration-300 hover:-translate-y-0.5"
           >
-            {blogImages[post.slug] && (
+            {post.thumbnail && (
               <div class="aspect-[16/9] overflow-hidden bg-[#0a0a0c]">
                 <img
-                  src={blogImages[post.slug]}
+                  src={post.thumbnail}
                   alt=""
                   class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                   loading="lazy"
@@ -256,13 +263,13 @@ const blogImages: Record<string, string> = {
                 >
                   {post.data.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
                 </time>
-                {post.data.category && <CategoryBadge category={post.data.category} />}
+                {post.data.category && <span class="relative z-10"><CategoryBadge category={post.data.category} /></span>}
               </div>
               <h3 class="font-semibold text-[#121215] dark:text-[#f0f0f2] group-hover:text-brand-primary dark:group-hover:text-brand-primary-light transition-colors leading-snug">
-                {post.data.title}
+                <a href={`/${post.slug}/`} class="after:absolute after:inset-0">{post.data.title}</a>
               </h3>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </div>

@@ -35,7 +35,7 @@ Category listings live at `/category/{slugified-name}/` via `src/pages/category/
 
 The most complex page (~280 lines). Key patterns:
 
-**Blog image mapping:** A `blogImages` Record maps post slugs to `/images/blog-*.png` paths. When adding a new blog post, you must also add its hero image entry here or the post will render without a thumbnail on the homepage.
+**Blog image mapping:** Homepage research cards use the public image path in each post’s `cover` frontmatter. The `blogImages` mapping supplies thumbnails for older posts.
 
 **Scroll reveals:** Elements with `data-reveal` attribute start hidden (`opacity: 0; translateY(20px)`) and animate in when scrolled into view. The `IntersectionObserver` script is inline at the bottom of the page; the CSS transitions are in `src/styles/global.css`.
 
@@ -74,8 +74,8 @@ Class-based (`dark` class on `<html>`). A flash-prevention `is:inline` script in
    date: 2026-01-01
    ---
    ```
-2. Add a hero image to `public/images/blog-post-slug.png`
-3. Add the slug → image mapping in `src/pages/index.astro` in the `blogImages` record
+2. Add the cover image to `public/images/`
+3. Set `cover` in the post frontmatter to its public path (for example, `/images/blog-post-slug.webp`)
 4. Categories should be capitalized: "Engineering", "Innovation", "Product"
 
 ### New Page
